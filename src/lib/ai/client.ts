@@ -159,19 +159,3 @@ export async function fetchEngine(): Promise<EngineInfo | null> {
     return null;
   }
 }
-
-export interface ConnectionCheck {
-  providers: { id: string; label: string; model: string | null; ok: boolean; structured: boolean; latencyMs: number; error?: { code: string; message: string } }[];
-  research: { label: string; ok: boolean; latencyMs: number; results: number; error?: string } | null;
-  checkedAt: string;
-}
-
-export async function checkConnection(): Promise<AiResponse<ConnectionCheck>> {
-  try {
-    const res = await fetch("/api/engine/check", { method: "POST" });
-    if (!res.ok) return { ok: false, error: await errorFrom(res) };
-    return (await res.json()) as AiResponse<ConnectionCheck>;
-  } catch {
-    return { ok: false, error: offline };
-  }
-}
