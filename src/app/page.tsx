@@ -23,8 +23,8 @@ export default function Home() {
           <IdeaComposer />
         </div>
         <p className="animate-fade mt-16 text-center text-[12.5px] font-light leading-relaxed text-ink-3 [animation-delay:120ms]">
-          An AI-powered product validation tool that helps turn raw ideas into viable opportunities.
-          <br className="hidden md:block" /> It analyses market potential, competition, risks, and differentiation to help builders make smarter product decisions.
+          <span className="md:block md:whitespace-nowrap">An AI-powered product validation tool that helps turn raw ideas into viable opportunities.</span>{" "}
+          <span className="md:block md:whitespace-nowrap">It analyses market potential, competition, risks, and differentiation to help builders make smarter product decisions.</span>
         </p>
         {process.env.NEXT_PUBLIC_EXAMPLE_REPORT && (
           <BracketLink href={process.env.NEXT_PUBLIC_EXAMPLE_REPORT} className="animate-fade mt-5 [animation-delay:160ms]">
