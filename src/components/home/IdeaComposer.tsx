@@ -123,8 +123,7 @@ export function IdeaComposer() {
       : empty
         ? focused
           ? "Tab to use the example · or describe the problem, who has it, what you'd build"
-          : "Press / to start typing"
-
+          : ""
         : ready
           ? "Enter to analyse · Shift+Enter for a new line"
           : `${IDEA_MIN - length} more to go`;
@@ -195,16 +194,10 @@ export function IdeaComposer() {
             style={{ left: `${Math.min(1, length / IDEA_MIN) * 100}%` }}
           />
         </div>
-        <div className="mono mt-2 flex min-h-4 items-baseline justify-between gap-4 text-[10.5px] text-ink-4">
+        {/* Hints float below the line so they never push it out of alignment with the logo and the pill. */}
+        <div className="mono absolute inset-x-0 top-full mt-2 flex items-baseline justify-between gap-4 text-[10.5px] text-ink-4">
           <span id={hintId} className={cx("transition-colors", (notConnected || (nudge && !ready)) && "text-danger")} aria-live="polite">
-            {hint === "Press / to start typing" ? (
-              <>
-                <span className="hidden sm:inline">Press / to start typing</span>
-                <span className="sm:hidden">Tap to start typing</span>
-              </>
-            ) : (
-              hint
-            )}
+            {hint}
           </span>
           {length > 0 && <span className="tabular">{length}</span>}
         </div>
