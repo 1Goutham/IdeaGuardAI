@@ -93,7 +93,7 @@ export function RefineDialog({ open, onClose, current, suggestion, nextNumber, i
         <div className="flex flex-col-reverse gap-3 border-t border-line px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[12.5px] text-ink-3">{unchanged ? "Edit the idea to create a new version." : `v${nextNumber} runs a full new analysis. Earlier versions stay intact.`}</p>
           <Button type="submit" variant="primary" disabled={!valid}>
-            Analyse v{nextNumber} <IconArrowRight size={15} data-ink-arrow="e" />
+            Analyse v{nextNumber} <IconArrowRight size={15} />
           </Button>
         </div>
       </form>

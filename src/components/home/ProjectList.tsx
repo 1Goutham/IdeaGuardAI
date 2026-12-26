@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { isComplete } from "@/lib/agents/pipeline";
 import { useProjectActions, useProjects } from "@/lib/store/ProjectsProvider";
 import { cx, pad2, relativeTime } from "@/lib/utils";
-import { InkArrow, TextAction } from "@/components/ui";
+import { IconArrowUpRight, TextAction } from "@/components/ui";
 import type { Project } from "@/types";
 
 const STANCE: Record<string, string> = { pursue: "pursue", refine: "refine first", rethink: "rethink" };
@@ -65,9 +65,9 @@ function Row({ project, index, running }: { project: Project; index: number; run
         <span className="mono text-[10.5px] text-ink-4">{pad2(index + 1)}</span>
         <div className="min-w-0">
           <Link href={`/p/${project.id}`} className="group flex items-center gap-1.5 text-[14px] text-ink after:absolute after:inset-0 after:content-['']">
-            <span data-ink-line className="truncate">{project.title}</span>
+            <span className="truncate">{project.title}</span>
             <span className="opacity-0 transition-opacity group-hover/row:opacity-100">
-              <InkArrow size={11} />
+              <IconArrowUpRight size={11} />
             </span>
           </Link>
           <p className="mono mt-0.5 flex gap-2 text-[10.5px] text-ink-4">

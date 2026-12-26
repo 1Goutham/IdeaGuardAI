@@ -48,7 +48,7 @@ export function Prd() {
         <div>
           <nav aria-label="PRD contents" className="no-print mb-12 flex flex-wrap gap-x-5 gap-y-2 border-b border-line pb-4">
             {TOC.map(([id, label]) => (
-              <a key={id} href={`#${id}-section`} data-ink-line className="mono text-[11.5px] text-ink-3 hover:text-ink">
+              <a key={id} href={`#${id}-section`} className="link-underline mono text-[11.5px] text-ink-3 hover:text-ink">
                 {label}
               </a>
             ))}

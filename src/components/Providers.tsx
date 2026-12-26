@@ -2,14 +2,12 @@
 
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
-import { InkLayer } from "@/components/InkLayer";
 import { ProjectsProvider } from "@/lib/store/ProjectsProvider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
       <ProjectsProvider>{children}</ProjectsProvider>
-      <InkLayer />
       <Toaster
         position="bottom-center"
         mobileOffset={{ bottom: 24 }}

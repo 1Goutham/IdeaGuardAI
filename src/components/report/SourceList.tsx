@@ -10,7 +10,7 @@ export function SourceList({ sources }: { sources: Source[] }) {
           <span className="mono pt-0.5 text-[11px] text-ink-3">{s.id}</span>
           <div className="min-w-0">
             <a href={s.url} target="_blank" rel="noreferrer" className="group text-[14px] leading-snug text-ink">
-              <span data-ink-line>{s.title}</span>
+              <span className="link-underline">{s.title}</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <p className="mono mt-1 truncate text-[11px] text-ink-3">

@@ -78,7 +78,7 @@ function MvpView({ s }: { s: StrategyResult }) {
           ].map((d) => (
             <Link key={d.slug} href={href(d.slug)} className="group block border-t border-ink pt-4">
               <p className="flex items-center justify-between text-[16px] text-ink">
-                <span data-ink-line>{d.title}</span> <IconArrowRight size={16} data-ink-arrow="e" />
+                {d.title} <IconArrowRight size={16} />
               </p>
               <p className="mt-1 text-[13.5px] leading-relaxed text-ink-3">{d.body}</p>
               <p className="mono mt-3 text-[11px] text-ink-3">{d.has ? "Generated" : "Not generated yet"}</p>

@@ -5,7 +5,7 @@ import { isComplete, STAGE_COPY } from "@/lib/agents/pipeline";
 import { tallyEvidence } from "@/lib/scoring/evidence";
 import { useProjectActions } from "@/lib/store/ProjectsProvider";
 import { formatDate } from "@/lib/utils";
-import { Disclosure, IconArrowRight, IconRetry, InkArrow, Pill, StatusDot, TextAction } from "@/components/ui";
+import { Disclosure, IconArrowRight, IconRetry, IconArrowUpRight, Pill, StatusDot, TextAction } from "@/components/ui";
 import { Block, Facts, NumberedList } from "@/components/report/Section";
 import { SignalList } from "@/components/report/Signals";
 import { StanceTag } from "@/components/report/StanceTag";
@@ -80,7 +80,7 @@ export function Overview() {
                   </Pill>
                 )}
                 <Link href={href("mvp")} className="group inline-flex items-center gap-1.5 text-[12.5px] text-ink-3 transition-colors hover:text-ink">
-                  <span data-ink-line>See the MVP</span> <InkArrow size={11} />
+                  <span className="link-underline">See the MVP</span> <IconArrowUpRight size={11} />
                 </Link>
               </div>
             </>
@@ -166,7 +166,7 @@ export function Overview() {
           <blockquote className="display max-w-3xl text-[19px] leading-[1.35] text-ink md:text-[22px]">“{biggest.statement}”</blockquote>
           <p className="measure mt-4 text-[14.5px] leading-relaxed text-ink-2">{biggest.whyItMayFail}</p>
           <Link href={href("stress-test")} className="group mt-5 inline-flex items-center gap-1.5 text-[13.5px] text-ink">
-            <span data-ink-line>Open the stress test</span> <IconArrowRight size={14} data-ink-arrow="e" />
+            <span className="link-underline">Open the stress test</span> <IconArrowRight size={14} />
           </Link>
         </Block>
       )}

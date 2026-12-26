@@ -52,7 +52,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={cx("relative w-fit py-1 text-left text-[13.5px] transition-colors", active ? "text-ink" : "text-ink-3 hover:text-ink")}
           >
-            <span data-ink-line={active ? undefined : ""}>{o.label}</span>
+            {o.label}
             <span className={cx("absolute inset-x-0 -bottom-px h-px origin-left bg-ink transition-transform duration-300", active ? "scale-x-100" : "scale-x-0")} aria-hidden="true" />
           </button>
         );

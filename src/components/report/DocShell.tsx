@@ -65,7 +65,7 @@ export function DocShell<T>({ kind, index, title, description, includes, toMarkd
               </ul>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Button variant="primary" onClick={run} disabled={!ready || isRunning}>
-                  Generate {kind === "prd" ? "PRD" : "blueprint"} <IconArrowRight size={15} data-ink-arrow="e" />
+                  Generate {kind === "prd" ? "PRD" : "blueprint"} <IconArrowRight size={15} />
                 </Button>
                 {!ready && <p className="text-[13px] text-ink-3">Available once the product strategy is complete.</p>}
               </div>

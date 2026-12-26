@@ -99,7 +99,7 @@ export function SectionNav({
               >
                 {active && <motion.span layoutId="nav-bead" className="absolute -left-3.5 size-[5px] rounded-full bg-accent" transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }} aria-hidden="true" />}
                 <span>
-                  <span className={cx(active ? "text-ink-2" : "text-ink-4")}>[{pad2(i + 1)}]</span> <span data-ink-line>{item.label}</span>
+                  <span className={cx(active ? "text-ink-2" : "text-ink-4")}>[{pad2(i + 1)}]</span> {item.label}
                 </span>
                 {count && status === "done" && <sup className="mono text-[9px] text-ink-4">{count}</sup>}
                 {status && status !== "done" && status !== "idle" && (

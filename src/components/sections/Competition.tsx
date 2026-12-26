@@ -77,7 +77,7 @@ function CompetitionView({ c }: { c: CompetitorResult }) {
                       <th scope="row" className="py-4 pr-5 font-normal">
                         <span className="block text-[15px] text-ink">
                           {x.url ? (
-                            <a href={x.url} target="_blank" rel="noreferrer" data-ink-line>
+                            <a href={x.url} target="_blank" rel="noreferrer" className="link-underline">
                               {x.name}
                             </a>
                           ) : (
