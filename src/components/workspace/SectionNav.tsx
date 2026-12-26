@@ -97,9 +97,9 @@ export function SectionNav({
                 aria-current={active ? "page" : undefined}
                 className={cx("group relative flex h-7 items-center gap-2 text-[13px] font-light transition-colors", active ? "text-ink" : "text-ink-3 hover:text-ink")}
               >
-                {active && <motion.span layoutId="nav-bead" className="absolute -left-3.5 size-[5px] rounded-full bg-accent" transition={{ type: "spring", stiffness: 520, damping: 34 }} aria-hidden="true" />}
-                <span className={cx("transition-transform duration-300 ease-[var(--ease-spring)]", !active && "group-hover:translate-x-1")}>
-                  <span className={cx(active ? "text-ink-2" : "text-ink-4")}>[{pad2(i + 1)}]</span> {item.label}
+                {active && <motion.span layoutId="nav-bead" className="absolute -left-3.5 size-[5px] rounded-full bg-accent" transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }} aria-hidden="true" />}
+                <span>
+                  <span className={cx(active ? "text-ink-2" : "text-ink-4")}>[{pad2(i + 1)}]</span> <span data-ink-line>{item.label}</span>
                 </span>
                 {count && status === "done" && <sup className="mono text-[9px] text-ink-4">{count}</sup>}
                 {status && status !== "done" && status !== "idle" && (

@@ -59,15 +59,8 @@ export function Wordmark({ height = 22, className, priority }: { height?: number
 }
 
 export function Logo({ href = "/", height = 30, className }: { href?: string; height?: number; className?: string }) {
-  const [wobble, setWobble] = useState(false);
   return (
-    <Link
-      href={href}
-      aria-label="IdeaGuard home"
-      className={cx("inline-flex origin-left items-center", wobble && "animate-wobble", className)}
-      onMouseEnter={() => setWobble(true)}
-      onAnimationEnd={() => setWobble(false)}
-    >
+    <Link href={href} aria-label="IdeaGuard home" data-ink-line className={cx("inline-flex items-center", className)}>
       <Wordmark height={height} />
     </Link>
   );

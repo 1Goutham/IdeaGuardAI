@@ -149,7 +149,7 @@ export default function HowItWorks() {
           <PillLink href="/">Analyse an idea</PillLink>
           {process.env.NEXT_PUBLIC_EXAMPLE_REPORT && (
             <Link href={process.env.NEXT_PUBLIC_EXAMPLE_REPORT} className="text-[14px] text-ink-2 hover:text-ink">
-              <span className="link-underline">See an example report</span>
+              <span data-ink-line>See an example report</span>
             </Link>
           )}
         </div>

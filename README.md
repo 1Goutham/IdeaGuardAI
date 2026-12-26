@@ -188,7 +188,7 @@ Micro-interactions are small and functional rather than decorative:
 
 - The tagline's smiley reacts to the composer: `:)` at rest (with the odd wink), `:o` on focus, `:>` while typing, `:D` once the idea is long enough, `8)` on submit, `:(` if you submit too early (and the input shakes).
 - The input's underline is a meter that fills as the idea becomes long enough to analyse, with a blue bead riding its tip. The placeholder types out example ideas; <kbd>Tab</kbd> takes the one shown, <kbd>/</kbd> focuses the input from anywhere, <kbd>Enter</kbd> analyses.
-- Brackets spring apart on hover and snap in on press; arrows leave top-right and come back in from bottom-left; footer labels scramble and resolve; the logo wobbles.
+- Hover and keyboard focus are drawn by hand (`lib/ink.ts`): brackets and arrows are redrawn in pen, links get a quick underline, and buttons get a loop in blue marker. Strokes vary in pressure, drift slightly, slow into corners and catch on paper grain; each one is drawn fresh, so no two match. Nothing springs or overshoots.
 - The section rail's blue bead slides between sections; the analysis view reads like a build log with a live progress line.
 
 Evidence has its own visual grammar: a solid rule means sourced, a dashed rule means inference. Motion respects `prefers-reduced-motion`, and every control is keyboard-reachable.

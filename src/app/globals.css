@@ -51,7 +51,6 @@
   --radius-lg: 14px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
@@ -120,29 +119,7 @@
     line-height: 1.05;
   }
 
-  /* Underline that grows from the left (portfolio / Ideako). */
-  .link-underline {
-    position: relative;
-  }
-  .link-underline::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    height: 1px;
-    width: 100%;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.45s var(--ease-out-expo);
-  }
-  .link-underline:hover::after,
-  .group:hover .link-underline::after,
-  .link-underline[aria-current="page"]::after {
-    transform: scaleX(1);
-  }
-
-  /* Bracketed action: [ Copy ]. Brackets spring outward on hover and snap in on press. */
+  /* Bracketed action: [ Copy ]. On hover InkLayer redraws the brackets in pen. */
   .bracket {
     font-family: var(--font-mono);
     display: inline-flex;
@@ -153,9 +130,6 @@
   .bracket-r {
     display: inline-block;
     color: var(--ink-3);
-    transition:
-      transform 0.45s var(--ease-spring),
-      color 0.2s;
   }
   .bracket-l {
     margin-right: 0.35em;
@@ -163,52 +137,19 @@
   .bracket-r {
     margin-left: 0.35em;
   }
-  .bracket:hover .bracket-l,
-  .bracket:focus-visible .bracket-l {
-    transform: translateX(-3px);
-    color: var(--ink);
-  }
-  .bracket:hover .bracket-r,
-  .bracket:focus-visible .bracket-r {
-    transform: translateX(3px);
-    color: var(--ink);
-  }
-  .bracket:active .bracket-l {
-    transform: translateX(1px);
-    transition-duration: 0.08s;
-  }
-  .bracket:active .bracket-r {
-    transform: translateX(-1px);
-    transition-duration: 0.08s;
-  }
-  .bracket:disabled .bracket-l,
-  .bracket:disabled .bracket-r {
-    transform: none;
-  }
 
-  /* Arrow that leaves top-right and comes back in from bottom-left. */
-  .arrow-loop {
-    position: relative;
-    display: inline-flex;
-    overflow: hidden;
-    width: 0.95em;
-    height: 0.95em;
+  /* Hand-drawn hover states (components/InkLayer.tsx). The typed version steps aside for the drawn one. */
+  .ink-canvas {
+    position: fixed;
+    z-index: 60;
+    max-width: none;
+    pointer-events: none;
+    transition: opacity 0.16s ease-out;
   }
-  .arrow-loop > * {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.5s var(--ease-out-expo);
-  }
-  .arrow-loop > :last-child {
-    transform: translate(-110%, 110%);
-  }
-  .group:hover .arrow-loop > :first-child,
-  .group:focus-visible .arrow-loop > :first-child {
-    transform: translate(110%, -110%);
-  }
-  .group:hover .arrow-loop > :last-child,
-  .group:focus-visible .arrow-loop > :last-child {
-    transform: translate(0, 0);
+  [data-inked] .bracket-l,
+  [data-inked] .bracket-r,
+  [data-inked] [data-ink-arrow] {
+    opacity: 0;
   }
 
   /* White pill: the one primary action on a screen. */
@@ -224,15 +165,11 @@
     font-size: 14px;
     white-space: nowrap;
     transition:
-      transform 0.35s var(--ease-spring),
       box-shadow 0.35s var(--ease-out-expo),
       opacity 0.2s;
   }
-  .pill:hover:not(:disabled) {
-    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.08);
-  }
   .pill:active:not(:disabled) {
-    transform: scale(0.96);
+    opacity: 0.85;
   }
   .pill:disabled {
     opacity: 0.35;
@@ -242,14 +179,6 @@
     height: 1.75rem;
     padding: 0 0.8rem;
     font-size: 12.5px;
-  }
-
-  /* Arrow nudge on hover of its parent. */
-  .nudge {
-    transition: transform 0.35s var(--ease-out-expo);
-  }
-  .group:hover .nudge {
-    transform: translateX(3px);
   }
 
   /* Readable long-form (PRD, reasoning). */
@@ -272,9 +201,6 @@
   }
   .animate-fade {
     animation: materialize 0.5s var(--ease-out-expo) both;
-  }
-  .animate-wobble {
-    animation: wobble 0.6s var(--ease-spring);
   }
   .caret-blink {
     animation: caret 1.05s steps(1) infinite;
@@ -318,18 +244,6 @@
     opacity: 1;
     filter: blur(0);
     transform: none;
-  }
-}
-@keyframes wobble {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-4deg) scale(1.04);
-  }
-  60% {
-    transform: rotate(2.5deg);
   }
 }
 @keyframes caret {

@@ -52,7 +52,7 @@ function StressView({ c }: { c: CriticOutput }) {
               <p className="mt-3 text-[16px] leading-relaxed text-ink">{biggest.howToTest}</p>
               {experiment && (
                 <Link href={href("experiments")} className="group mt-4 inline-flex items-center gap-1.5 text-[13.5px] text-ink-2 hover:text-ink">
-                  <span className="link-underline">Track “{experiment.title}”</span> <IconArrowRight size={14} className="nudge" />
+                  <span data-ink-line>Track “{experiment.title}”</span> <IconArrowRight size={14} data-ink-arrow="e" />
                 </Link>
               )}
             </div>

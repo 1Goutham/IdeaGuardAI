@@ -9,5 +9,4 @@ export { Tag } from "./Tag";
 export { Textarea } from "./Textarea";
 export * from "./Icons";
 export { Wordmark } from "./Logo";
-export { Pill, PillLink, LoopArrow } from "./Pill";
-export { Scramble } from "./Scramble";
+export { Pill, PillLink, InkArrow } from "./Pill";

@@ -52,7 +52,7 @@ export function AnalysisProgress() {
       </p>
 
       <div className="mt-6 h-px w-full bg-line" aria-hidden="true">
-        <motion.div className="h-px bg-accent shadow-[0_0_12px_rgb(59_123_255/0.8)]" initial={false} animate={{ width: `${Math.max(2, (done / STAGE_IDS.length) * 100)}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
+        <motion.div className="h-px bg-accent shadow-[0_0_12px_rgb(59_123_255/0.8)]" initial={false} animate={{ width: `${Math.max(2, (done / STAGE_IDS.length) * 100)}%` }} transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }} />
       </div>
       <p className="sr-only" aria-live="polite">
         {done} of {STAGE_IDS.length} steps complete.

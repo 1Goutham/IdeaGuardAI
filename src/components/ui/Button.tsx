@@ -16,10 +16,10 @@ interface BaseProps {
 }
 
 const base =
-  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-normal transition-[background-color,color,border-color,opacity,transform] duration-300 select-none disabled:opacity-40 active:scale-[0.98]";
+  "ink-loop inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-normal transition-[background-color,color,border-color,opacity] duration-300 select-none disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-on-ink hover:opacity-90 disabled:hover:opacity-40",
+  primary: "bg-ink text-on-ink active:opacity-85",
   secondary: "border border-line-2 bg-transparent text-ink hover:border-ink",
   ghost: "bg-transparent text-ink-2 hover:bg-ink/5 hover:text-ink",
   danger: "bg-transparent text-danger hover:bg-danger/10",
